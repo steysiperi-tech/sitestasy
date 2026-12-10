@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+  --bg: #080808;
+  --ink: #f3f2ef;
+  --muted: #a7a7ae;
+  --accent: #5273ff;
+  --line: #28282d;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { font: inherit }
+a:focus-visible, button:focus-visible { outline: 2px solid #aebeff; outline-offset: 5px }
+.shell { width: min(100% - 112px, 1296px); margin-inline: auto }
+.header { position: relative; z-index: 1; background: #080808; border-bottom: 1px solid var(--line) }
+.header-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 30px }
+.brand { font: 900 29px/1 'DejaVu Sans', Arial, sans-serif; letter-spacing: -.09em }
+.brand span, h1 span, h2 span { color: var(--accent) }
+nav { display: flex; align-items: center; gap: 36px }
+nav a, .header-link, .text-link, .menu {
+  font: 700 11px/1.3 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+nav a { color: #bdbdc4 }
+a:hover { color: #aebeff }
+.header-link { border: 1px solid var(--line); padding: 11px 15px }
+.header-link span { color: var(--accent); margin-left: 5px }
+.menu { display: none }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #070914;
+  border-bottom: 1px solid var(--line);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #050509 1%, #050509c9 20%, #05050915 57%, transparent 85%),
+              linear-gradient(0deg, #080808 0%, transparent 24%),
+              url("assets/hero.webp") center 48% / cover no-repeat,
+              radial-gradient(ellipse at 75% 40%, #153eeb, #090e34 48%, #080808 80%);
+}
+.hero-inner { position: relative; min-height: clamp(530px, 45vw, 710px); padding-block: 104px 96px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start }
+.eyebrow { margin: 0 0 22px; color: #b0b4cb; font: 700 11px/1.4 monospace; text-transform: uppercase; letter-spacing: .2em; display: flex; gap: 9px; align-items: center }
+.dot { height: 7px; width: 7px; background: var(--accent); box-shadow: 0 0 12px #315affb0 }
+h1, h2, h3 { margin: 0 }
+h1 { font: 900 clamp(62px, 9.15vw, 148px)/.86 'DejaVu Sans', 'Arial Black', Arial, sans-serif; letter-spacing: -.085em }
+.hero-copy { max-width: 325px; font-size: 15px; color: #c4c6cf; line-height: 1.55; margin: 25px 0 27px }
+.actions { display: flex; flex-wrap: wrap; gap: 10px }
+.button { display: inline-flex; gap: 11px; align-items: center; justify-content: center; padding: 14px 19px; min-height: 46px; font: 700 11px/1.3 Arial, sans-serif; text-transform: uppercase; letter-spacing: .095em; transition: background .2s, border-color .2s }
+.primary { background: #294bff; color: #fff; border: 1px solid #294bff }
+.primary:hover { color: #fff; background: #3b59ed }
+.secondary { background: #08080854; border: 1px solid #676775 }
+.secondary:hover { border-color: #aebeff }
+.play { font-size: 10px }
+.scroll-link { position: absolute; bottom: 23px; left: 0; width: 33px; height: 33px; display: grid; place-items: center; border: 1px solid #424557; color: #c9cce0 }
+.section { padding-block: 62px }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 29px }
+.section-head .eyebrow, .about .eyebrow { margin-bottom: 10px }
+h2 { font-size: clamp(40px, 5.2vw, 76px); line-height: .96; letter-spacing: -.075em; font-weight: 900; text-transform: uppercase }
+.text-link { padding-bottom: 7px; border-bottom: 1px solid #4d5483 }
+.music-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.card { display: block; border: 1px solid var(--line); background: #111116 }
+.art { position: relative; aspect-ratio: 1.28; background-image: url("assets/music.webp"); background-repeat: no-repeat; background-size: 300% auto; }
+.art-one { background-color: #262630; background-position: left center }
+.art-two { background-color: #491119; background-position: center }
+.art-three { background-color: #0e2154; background-position: right center }
+.card-arrow { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid #ffffff50; background: #080808c9 }
+.card:hover .card-arrow { background: #294bff; color: white }
+.card-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 16px }
+.card-meta h3 { font-size: 18px }
+.card-meta > span { font: 700 10px/1 monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .12em }
+.video { border-block: 1px solid var(--line); background: linear-gradient(110deg, #101331, #080808 75%) }
+.video .section-head { margin-bottom: 0 }
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: end }
+.about > p { color: var(--muted); line-height: 1.6; margin: 0; max-width: 32ch }
+.footer { border-top: 1px solid var(--line) }
+.footer .shell { display: flex; justify-content: space-between; align-items: center; padding-block: 24px }
+@media (max-width: 800px) {
+  .shell { width: calc(100% - 48px) }
+  .header-inner { min-height: 62px }
+  nav { gap: 19px }
+  .hero-inner { padding-block: 105px 82px }
+  .hero::before { background-position: center, center, 60% center, center }
+  .section { padding-block: 48px }
+}
+@media (max-width: 560px) {
+  .shell { width: calc(100% - 36px) }
+  .header-link { display: none }
+  .menu { display: flex; align-items: center; gap: 8px; color: var(--ink); background: transparent; padding: 9px 10px; border: 1px solid var(--line) }
+  .menu span { color: var(--accent); font-size: 15px }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 24px 18px; background: #0c0c10; border-bottom: 1px solid var(--line) }
+  nav.open { display: flex; flex-wrap: wrap }
+  .hero-inner { min-height: 570px; padding-block: 190px 76px; justify-content: end }
+  .hero::before { background-image: linear-gradient(0deg,#080808 2%, #08080895 47%, #08080816 82%), url("assets/hero.webp"), radial-gradient(ellipse at 75% 40%, #153eeb, #090e34 48%, #080808 80%); background-position: center, 65% center, center; background-size: cover }
+  h1 { font-size: clamp(53px, 12.8vw, 71px) }
+  .section-head { align-items: start; flex-direction: column; gap: 16px }
+  .music-grid { grid-template-columns: 1fr }
+  .about { grid-template-columns: 1fr }
+  .art { aspect-ratio: 1.55 }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { scroll-behavior: auto !important; transition: none !important }
+}
